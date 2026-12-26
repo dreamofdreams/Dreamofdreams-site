@@ -252,3 +252,12 @@ This is a static HTML/JS website, compiled from a WordPress export (utilizing th
 - Validation: all 44 HTML pages point to matching icon assets; homepage, community, legal pages, favicon PNG and ICO returned HTTP 200 in local source checks; image dimensions and git diff --check passed. Cloud browser could not access the local preview due to browser URL policy; Android Termux launcher is unavailable in this environment.
 - Owner approved the prepared icon preview on November 26, 2026. Published source commit 42593617268d5bc0bbc33543bc97b0009d203ce3 through the connected GitHub account. GitHub Pages workflow 45792538594 completed successfully. Live homepage, Privacy Policy, Terms, community, PNG icons and root favicon.ico returned HTTP 200; HTML links and downloaded image bytes match the approved change.
 - Resume point: owner can reopen the website tab to refresh its cached favicon and resubmit the TikTok review. TikTok approval is not claimed. No scheduler changes.
+
+
+## Community menu restoration — December 26, 2026
+- User requested making the community board visible in the website menu after TikTok production approval.
+- Prepared an unstaged, uncommitted change adding Join Community to the existing desktop/mobile Elementor navigation on 17 HTML pages (68 duplicated menu instances), linking to /community/. Existing styling and mobile tabindex behavior preserved.
+- Verified destination community/index.html exists; the live community entry returned HTTP 200. Checked all modified navigation blocks for one community link and correct mobile tabindex; git diff --check passed.
+- Local HTTP source check returned 200 within the server process, but the execution environment does not expose that loopback server to the user's Android browser. termux-open-url is unavailable, so no successful Android/browser preview is claimed.
+- User reiterated that the menu must be visible after the preview limitation was explained; proceeding with the requested menu-only publication without another preview gate. No scheduler, auth or posting changes made.
+- Resume point: publish only these 17 HTML files and this ledger, then verify GitHub Pages deployment and live menu links.
