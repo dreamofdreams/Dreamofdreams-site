@@ -20,15 +20,11 @@
       });
       if (!remaining) {
         const heading = root.querySelector(".dod-release-heading");
-        if (heading) heading.textContent = "The Prophecy Begins — Available Now";
+        if (heading) heading.textContent = "Amazon Kindle edition — Available Now";
         const digits = root.querySelector(".dod-release-digits");
         if (digits) digits.hidden = true;
         const preorder = root.querySelector(".dod-release-preorder");
         if (preorder) preorder.textContent = "Buy the Ebook";
-        const promotion = root.querySelector("[data-dod-promotion]");
-        if (promotion) promotion.textContent = "Read the full book";
-        const access = root.querySelector("[data-dod-access]");
-        if (access) access.textContent = "Purchase the Full Book";
       }
     });
     return remaining;
