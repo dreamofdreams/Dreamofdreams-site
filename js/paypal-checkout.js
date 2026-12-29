@@ -27,8 +27,10 @@
       try {
         const res = await fetch(backendUrl + "/api/paypal/create-order", {
           method: "POST",
-          headers: { "Content-Type": "application/json" }
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ productVersion: "pdf-v2" })
         });
+        if (res.status === 409) throw new Error("Checkout updated. Reload this page before purchasing.");
         if (!res.ok) throw new Error("Backend order creation failed");
         const data = await res.json();
         if (statusDiv) {
@@ -38,7 +40,7 @@
       } catch (err) {
         console.error("PayPal Order Creation Error:", err);
         if (statusDiv) {
-          statusDiv.innerText = "Unable to initialize checkout. Please contact support@dreamofdreams.com.";
+          statusDiv.innerText = err.message.includes("Reload") ? err.message : "Unable to initialize checkout. Please contact support@dreamofdreams.com.";
           statusDiv.style.color = "#ef5350";
         }
       }
@@ -60,12 +62,12 @@
         
         if (status === "fulfillment_eligible" || status === "fulfillment_issued") {
           if (statusDiv) {
-            statusDiv.innerHTML = `<span style="color:#81c784; font-size:15px; display:block; margin-bottom:5px; font-weight:bold;">✓ Checkout Successful!</span>Thank you! Payment of $29.99 verified (Order ID: ${data.orderID}).<br>Check your email shortly for your secure download link!`;
+            statusDiv.innerHTML = `<span style="color:#81c784; font-size:15px; display:block; margin-bottom:5px; font-weight:bold;">✓ Checkout Successful!</span>Thank you! Payment verified (Order ID: ${data.orderID}).<br>Check your email shortly for your secure download link!`;
             statusDiv.style.color = "#fdfbf7";
           }
         } else if (status === "capture_verified") {
           if (statusDiv) {
-            statusDiv.innerHTML = `<span style="color:#ffd54f; font-size:15px; display:block; margin-bottom:5px; font-weight:bold;">Payment Received</span>Payment of $29.99 received (Order ID: ${data.orderID}).<br>We are securely verifying your purchase. Your download link will be emailed once verification is complete.`;
+            statusDiv.innerHTML = `<span style="color:#ffd54f; font-size:15px; display:block; margin-bottom:5px; font-weight:bold;">Payment Received</span>Payment received (Order ID: ${data.orderID}).<br>We are securely verifying your purchase. Your download link will be emailed once verification is complete.`;
             statusDiv.style.color = "#fdfbf7";
           }
         } else {
