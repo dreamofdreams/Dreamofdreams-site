@@ -225,6 +225,24 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 #digital-book-access .sales-option-title,#book-order-options .sales-option-title{max-width:100%;overflow-wrap:break-word}
 }
 </style>
+<style id="dod-edition-cover-frames">
+#book-order-options .edition-cover-link{
+    display:block;box-sizing:border-box;width:min(100%,252px);
+    margin:22px auto 3px;padding:7px;border:1px solid #d5b46b;
+    background:linear-gradient(135deg,#50370f 0%,#e5c980 18%,#8e672b 42%,#e8d395 63%,#61420e 100%);
+    box-shadow:0 8px 24px rgba(0,0,0,.36),inset 0 0 0 2px #8c682e;
+    text-decoration:none;transition:box-shadow .22s ease,transform .22s ease;
+}
+#book-order-options .edition-cover-link img{
+    display:block;width:100%;height:auto;box-sizing:border-box;
+    border:1px solid #292015;background:#101016;
+}
+#book-order-options .edition-cover-link:hover{
+    transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 0 1px #f2d58c;
+}
+#book-order-options .edition-cover-link:focus-visible{outline:3px solid #f5d894;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){#book-order-options .edition-cover-link{transition:none}#book-order-options .edition-cover-link:hover{transform:none}}
+</style>
 <style id="dod-story-highlights">
 #purchase-options>.elementor-container{justify-content:center}
 #purchase-options .elementor-element-e0c39af{width:100%!important}
@@ -640,15 +658,18 @@ Through epic journeys of love, sacrifice, adventure, and the timeless struggle b
 						</div>
 						<div class="sales-option-subtext">Available now · Physical paperback</div>
 						<a class="sales-option-button amazon-link" href="https://www.amazon.com/dp/B0HT7D4HTL" target="_blank" rel="noopener noreferrer">Buy Paperback on Amazon</a>
+						<a class="edition-cover-link" href="https://www.amazon.com/dp/B0HT7D4HTL" target="_blank" rel="noopener noreferrer" aria-label="View Dream of Dreams paperback edition on Amazon"><img src="/assets/books/paperback-front.webp" width="640" height="959" loading="lazy" decoding="async" alt="View Dream of Dreams paperback edition on Amazon"></a>
 					</div>
 
 					<!-- Option 4: Hardcover -->
 					<div class="sales-option-card active">
 						<div class="sales-option-header">
-							<span class="sales-option-title">Hardcover</span>
+							<span class="sales-option-title">Special Edition Hardcover</span>
+							<span class="sales-option-price">$40.49</span>
 						</div>
-						<div class="sales-option-subtext">Order your physical hardcover from BookVault</div>
-						<a class="sales-option-button bookvault-link" href="https://shop.bookvault.app/product/dream-of-dreams-the-prophecy-begins" target="_blank" rel="noopener noreferrer">Buy Hardcover on BookVault</a>
+						<div class="sales-option-subtext">BookVault special edition · Releases March 28, 2027</div>
+						<a class="sales-option-button bookvault-link" href="https://shop.bookvault.app/product/dream-of-dreams-the-prophecy-begins" target="_blank" rel="noopener noreferrer">Pre-order Hardcover on BookVault</a>
+						<a class="edition-cover-link" href="https://shop.bookvault.app/product/dream-of-dreams-the-prophecy-begins" target="_blank" rel="noopener noreferrer" aria-label="View Dream of Dreams special edition hardcover on BookVault"><img src="/assets/books/hardcover-front.webp" width="637" height="960" loading="lazy" decoding="async" alt="View Dream of Dreams special edition hardcover on BookVault"></a>
 					</div>
 				</div>
 </div></div></div></section>
