@@ -243,6 +243,30 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 #book-order-options .edition-cover-link:focus-visible{outline:3px solid #f5d894;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){#book-order-options .edition-cover-link{transition:none}#book-order-options .edition-cover-link:hover{transform:none}}
 </style>
+<style id="dod-edition-white-gold">
+#book-order-options .sales-hierarchy-container{gap:22px}
+#book-order-options .sales-option-card{
+    background:#fff;border:1px solid #b08b43;border-radius:12px;
+    padding:26px 24px;box-shadow:0 6px 22px rgba(92,70,25,.08);
+    color:#302a20;transition:border-color .2s ease,box-shadow .2s ease;
+}
+#book-order-options .sales-option-card.active:hover{
+    transform:none;border-color:#8b692d;box-shadow:0 9px 28px rgba(92,70,25,.13);
+}
+#book-order-options .sales-option-title{color:#302a20;font-size:18px;line-height:1.4}
+#book-order-options .sales-option-price{color:#805d1b;font-size:21px}
+#book-order-options .sales-option-subtext{color:#625d53;font-size:14px;line-height:1.6;margin-top:8px}
+#book-order-options .sales-option-button{margin-top:18px;min-height:48px;padding:13px 16px;line-height:1.5}
+#book-order-options .edition-cover-link{margin:26px auto 4px;box-shadow:0 6px 18px rgba(92,70,25,.17),inset 0 0 0 2px #8c682e}
+#book-order-options .edition-cover-link:hover{box-shadow:0 10px 24px rgba(92,70,25,.22),0 0 0 1px #b08b43}
+#book-order-options .sales-option-button:focus-visible,
+#book-order-options .edition-cover-link:focus-visible{outline:3px solid #805d1b;outline-offset:4px}
+@media(max-width:480px){
+    #book-order-options .sales-option-card{padding:22px 18px}
+    #book-order-options .sales-option-header{gap:6px 12px}
+}
+@media(prefers-reduced-motion:reduce){#book-order-options .sales-option-card{transition:none}}
+</style>
 <style id="dod-story-highlights">
 #purchase-options>.elementor-container{justify-content:center}
 #purchase-options .elementor-element-e0c39af{width:100%!important}

@@ -261,3 +261,11 @@ This is a static HTML/JS website, compiled from a WordPress export (utilizing th
 - Local HTTP source check returned 200 within the server process, but the execution environment does not expose that loopback server to the user's Android browser. termux-open-url is unavailable, so no successful Android/browser preview is claimed.
 - User reiterated that the menu must be visible after the preview limitation was explained; proceeding with the requested menu-only publication without another preview gate. No scheduler, auth or posting changes made.
 - Resume point: publish only these 17 HTML files and this ledger, then verify GitHub Pages deployment and live menu links.
+
+## Approved edition card white and gold refresh — December 30, 2026
+- Owner approved the prepared preview and explicitly requested publication.
+- index.html: scoped #book-order-options styling now uses white edition cards, gold borders, dark headings, readable secondary text, deeper gold prices, subtle shadows, larger touch targets and mobile spacing. Existing gold buttons and framed cover images retained.
+- Verified the homepage differs from the latest main source only by the approved CSS block; all purchase URLs, prices, copy, images, checkout scripts and other sections are unchanged. CSS delimiters and git whitespace checks passed during preparation.
+- The self-contained preview was delivered for approval. Execution environment could verify local HTTP 200 but cannot launch Android Termux or its incomplete Chromium installation; no visual browser verification is claimed.
+- Publish scope: index.html and this ledger only. Preview artifacts and local worktree changes are excluded.
+- Resume point: verify the GitHub Pages deployment for this publication. No payment settings, scheduler or community changes are included.
