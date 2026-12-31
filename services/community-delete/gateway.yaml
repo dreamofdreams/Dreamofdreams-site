@@ -1,0 +1,1281 @@
+swagger: '2.0'
+info:
+  title: Dream of Dreams Social Auth API Gateway
+  description: Secure gateway for social authentication callback routes.
+  version: 1.0.0
+schemes:
+- https
+produces:
+- application/json
+x-google-allow: configured
+paths:
+  /health:
+    get:
+      summary: Health Check
+      operationId: getHealth
+      x-google-backend:
+        address: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        200:
+          description: OK
+  /meta/connect:
+    get:
+      summary: Initialize Meta Connection
+      operationId: getMetaConnect
+      x-google-backend:
+        address: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        302:
+          description: Found (Redirect to Meta)
+  /meta/callback:
+    get:
+      summary: Render Callback Page
+      operationId: getMetaCallback
+      x-google-backend:
+        address: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        200:
+          description: OK
+    post:
+      summary: Process Authorization Callback
+      operationId: postMetaCallback
+      x-google-backend:
+        address: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        200:
+          description: OK
+  /tiktok/start:
+    get:
+      summary: Initialize TikTok Connection
+      operationId: getTikTokStart
+      x-google-backend:
+        address: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        302:
+          description: Found (Redirect to TikTok)
+  /tiktok/callback:
+    get:
+      summary: Process TikTok Callback
+      operationId: getTikTokCallback
+      x-google-backend:
+        address: https://community-sandbox---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        200:
+          description: OK
+  /community/tiktok/login:
+    get:
+      summary: Initialize TikTok Community Login
+      operationId: getCommunityTikTokLogin
+      x-google-backend:
+        address: https://community-sandbox---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        302:
+          description: Found (Redirect to TikTok Login Kit)
+        500:
+          description: Community login unavailable
+  /community/tiktok/signup:
+    get:
+      summary: Initialize TikTok Community Signup
+      operationId: getCommunityTikTokSignup
+      x-google-backend:
+        address: https://community-sandbox---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app/community/tiktok/login
+        path_translation: CONSTANT_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        302:
+          description: Found (Redirect to TikTok Login Kit)
+        500:
+          description: Community signup unavailable
+  /community/email/signup:
+    post:
+      summary: Create Email Community Account
+      operationId: postCommunityEmailSignup
+      consumes:
+      - application/json
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        type: string
+        enum:
+        - https://dreamofdreams.com
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/CommunityEmailSignupRequest'
+      x-google-backend:
+        address: https://welcome-smoke---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        201:
+          description: Account and session created
+          schema:
+            $ref: '#/definitions/CommunityAuthenticationSuccess'
+        400:
+          description: Invalid email, password, or display name
+        403:
+          description: Missing or disallowed browser origin
+        409:
+          description: Email account already exists
+        415:
+          description: Content-Type is not application/json
+        429:
+          description: Too many duplicate signup attempts
+        500:
+          description: Account or session creation failed
+    options:
+      summary: Preflight Email Community Signup
+      operationId: optionsCommunityEmailSignup
+      x-google-backend:
+        address: https://email-auth-v2-smoke---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        204:
+          description: Preflight accepted
+        403:
+          description: Missing or disallowed browser origin
+  /community/email/login:
+    post:
+      summary: Log In Email Community Account
+      operationId: postCommunityEmailLogin
+      consumes:
+      - application/json
+      parameters:
+      - name: Origin
+        in: header
+        required: true
+        type: string
+        enum:
+        - https://dreamofdreams.com
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/CommunityEmailLoginRequest'
+      x-google-backend:
+        address: https://email-auth-v2-smoke---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        200:
+          description: Authenticated and session created
+          schema:
+            $ref: '#/definitions/CommunityAuthenticationSuccess'
+        400:
+          description: Invalid email or password format
+        401:
+          description: Authentication failed
+          schema:
+            $ref: '#/definitions/CommunityAuthenticationFailure'
+        403:
+          description: Missing or disallowed browser origin
+        415:
+          description: Content-Type is not application/json
+        429:
+          description: Too many failed login attempts
+        500:
+          description: Authentication or session creation failed
+    options:
+      summary: Preflight Email Community Login
+      operationId: optionsCommunityEmailLogin
+      x-google-backend:
+        address: https://email-auth-v2-smoke---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        204:
+          description: Preflight accepted
+        403:
+          description: Missing or disallowed browser origin
+  /community/auth/me:
+    get:
+      summary: Get Current Community Member
+      operationId: getCommunityAuthMe
+      x-google-backend:
+        address: https://email-auth-v2-smoke---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        200:
+          description: Authenticated community member
+        401:
+          description: Missing, invalid, expired, or revoked community session
+        403:
+          description: Origin not allowed
+    options:
+      summary: Preflight Current Community Member Request
+      operationId: optionsCommunityAuthMe
+      x-google-backend:
+        address: https://email-auth-v2-smoke---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        204:
+          description: Preflight accepted
+        403:
+          description: Origin not allowed
+  /community/auth/logout:
+    post:
+      summary: Log Out Current Community Member
+      operationId: postCommunityAuthLogout
+      x-google-backend:
+        address: https://email-auth-v2-smoke---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        204:
+          description: Community session cleared
+        403:
+          description: Origin not allowed
+    options:
+      summary: Preflight Community Logout Request
+      operationId: optionsCommunityAuthLogout
+      x-google-backend:
+        address: https://email-auth-v2-smoke---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        204:
+          description: Preflight accepted
+        403:
+          description: Origin not allowed
+  /tiktok/review:
+    get:
+      summary: Render TikTok photo review page
+      operationId: getTikTokReview
+      produces:
+      - text/html
+      x-google-backend:
+        address: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        200:
+          description: Review page
+        401:
+          description: Missing or expired review session
+  /tiktok/publish:
+    post:
+      summary: Publish a confirmed TikTok photo
+      operationId: postTikTokPhoto
+      consumes:
+      - application/x-www-form-urlencoded
+      produces:
+      - text/html
+      x-google-backend:
+        address: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        202:
+          description: Publishing accepted
+        400:
+          description: Invalid post settings
+        401:
+          description: Missing or expired review session
+        403:
+          description: Invalid publishing confirmation
+  /tiktok/status:
+    post:
+      summary: Fetch TikTok publishing status
+      operationId: postTikTokStatus
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      x-google-backend:
+        address: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        200:
+          description: Publishing status
+        401:
+          description: Missing or expired review session
+        403:
+          description: Invalid status confirmation
+  /publishing/dry-run:
+    post:
+      summary: Creates a publishing dry-run draft.
+      operationId: postPublishingDryRun
+      consumes:
+      - application/json
+      x-google-backend:
+        address: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+          required:
+          - platform
+          - media_url
+          - caption
+          - idempotency_key
+          additionalProperties: false
+          properties:
+            platform:
+              type: string
+              enum:
+              - instagram_reels
+              - facebook_reels
+              - tiktok_video
+            media_url:
+              type: string
+              format: uri
+              maxLength: 2048
+            caption:
+              type: string
+              minLength: 1
+              maxLength: 2200
+            idempotency_key:
+              type: string
+              minLength: 8
+              maxLength: 128
+              pattern: ^[A-Za-z0-9._:-]{8,128}$
+      responses:
+        201:
+          description: Draft created
+        400:
+          description: Invalid request
+        401:
+          description: Missing or malformed authorization
+        403:
+          description: Invalid administrator credential
+        409:
+          description: Duplicate idempotency key
+        500:
+          description: Internal storage error
+  /review:
+    get:
+      summary: Display owner image review confirmation
+      operationId: getOwnerImageReview
+      produces:
+      - text/html
+      x-google-backend:
+        address: https://dreamofdreams-owner-review-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-owner-review-p574ux6cda-uc.a.run.app
+        deadline: 300.0
+      responses:
+        200:
+          description: Confirmation page
+        400:
+          description: Invalid review link
+        409:
+          description: Expired or consumed review
+        500:
+          description: Review service error
+    post:
+      summary: Confirm owner image review decision
+      operationId: postOwnerImageReview
+      produces:
+      - text/html
+      x-google-backend:
+        address: https://dreamofdreams-owner-review-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-owner-review-p574ux6cda-uc.a.run.app
+        deadline: 300.0
+      responses:
+        200:
+          description: Decision recorded
+        400:
+          description: Invalid review link
+        409:
+          description: Expired or consumed review
+        500:
+          description: Review service error
+  /publishing/readiness:
+    get:
+      operationId: getPublishingReadiness
+      x-google-backend:
+        address: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 120.0
+      responses:
+        200:
+          description: Verified result
+        202:
+          description: Pending reconciliation or Pages deployment
+        401:
+          description: Administrator authentication required
+        409:
+          description: Approval or operation conflict
+        503:
+          description: Capability unavailable
+  /publishing/media:
+    post:
+      operationId: postPublishingMedia
+      x-google-backend:
+        address: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 120.0
+      responses:
+        200:
+          description: Verified result
+        202:
+          description: Pending reconciliation or Pages deployment
+        401:
+          description: Administrator authentication required
+        409:
+          description: Approval or operation conflict
+        503:
+          description: Capability unavailable
+  /publishing/execute:
+    post:
+      operationId: postPublishingExecute
+      x-google-backend:
+        address: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 120.0
+      responses:
+        200:
+          description: Verified result
+        202:
+          description: Pending reconciliation or Pages deployment
+        401:
+          description: Administrator authentication required
+        409:
+          description: Approval or operation conflict
+        503:
+          description: Capability unavailable
+  /publishing/status:
+    get:
+      operationId: getPublishingStatus
+      x-google-backend:
+        address: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 120.0
+      responses:
+        200:
+          description: Verified result
+        202:
+          description: Pending reconciliation or Pages deployment
+        401:
+          description: Administrator authentication required
+        409:
+          description: Approval or operation conflict
+        503:
+          description: Capability unavailable
+  /community/email/password-reset/request:
+    post:
+      summary: Request a Community Email Password Reset
+      operationId: postCommunityEmailPasswordResetRequest
+      consumes:
+      - application/json
+      x-google-backend:
+        address: https://email-auth-v2-smoke---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        202:
+          description: Reset request accepted
+        400:
+          description: Invalid email address
+        403:
+          description: Origin not allowed
+    options:
+      summary: Preflight Community Password Reset Request
+      operationId: optionsCommunityEmailPasswordResetRequest
+      x-google-backend:
+        address: https://email-auth-v2-smoke---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        204:
+          description: Preflight accepted
+  /community/email/password-reset/confirm:
+    post:
+      summary: Confirm a Community Email Password Reset
+      operationId: postCommunityEmailPasswordResetConfirm
+      consumes:
+      - application/json
+      x-google-backend:
+        address: https://email-auth-v2-smoke---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        200:
+          description: Password updated
+        400:
+          description: Invalid or expired reset token
+        403:
+          description: Origin not allowed
+    options:
+      summary: Preflight Community Password Reset Confirmation
+      operationId: optionsCommunityEmailPasswordResetConfirm
+      x-google-backend:
+        address: https://email-auth-v2-smoke---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        204:
+          description: Preflight accepted
+  /community/discussions/threads:
+    get:
+      summary: Get community discussion threads
+      operationId: GetCommunityDiscussionThreads
+      x-google-backend:
+        address: https://community-discussions---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        200:
+          description: Community discussion response
+        401:
+          description: Login required
+        403:
+          description: Origin forbidden
+    post:
+      summary: Post community discussion threads
+      operationId: PostCommunityDiscussionThreads
+      x-google-backend:
+        address: https://community-discussions---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        200:
+          description: Community discussion response
+        401:
+          description: Login required
+        403:
+          description: Origin forbidden
+        201:
+          description: Discussion created
+      consumes:
+      - application/json
+    options:
+      summary: Options community discussion threads
+      operationId: OptionsCommunityDiscussionThreads
+      x-google-backend:
+        address: https://community-discussions---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        200:
+          description: Community discussion response
+        401:
+          description: Login required
+        403:
+          description: Origin forbidden
+        204:
+          description: Preflight accepted
+  /community/discussions/replies:
+    get:
+      summary: Get community discussion replies
+      operationId: GetCommunityDiscussionReplies
+      x-google-backend:
+        address: https://community-discussions---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        200:
+          description: Community discussion response
+        401:
+          description: Login required
+        403:
+          description: Origin forbidden
+    post:
+      summary: Post community discussion replies
+      operationId: PostCommunityDiscussionReplies
+      x-google-backend:
+        address: https://community-discussions---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        200:
+          description: Community discussion response
+        401:
+          description: Login required
+        403:
+          description: Origin forbidden
+        201:
+          description: Discussion created
+      consumes:
+      - application/json
+    options:
+      summary: Options community discussion replies
+      operationId: OptionsCommunityDiscussionReplies
+      x-google-backend:
+        address: https://community-discussions---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        200:
+          description: Community discussion response
+        401:
+          description: Login required
+        403:
+          description: Origin forbidden
+        204:
+          description: Preflight accepted
+    delete:
+      operationId: DeleteOwnDiscussionReply
+      x-google-backend:
+        address: https://community-discussions---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        '200':
+          description: Own content deleted; topic preserved
+        '400':
+          description: Invalid identifier
+        '401':
+          description: Login required
+        '403':
+          description: Content belongs to another member
+        '404':
+          description: Content not found
+        '503':
+          description: Deletion incomplete; retry allowed
+  /community/discussions/media:
+    get:
+      summary: GetCommunityDiscussionMedia
+      operationId: GetCommunityDiscussionMedia
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180
+      responses:
+        200:
+          description: OK
+        401:
+          description: Login required
+        403:
+          description: Forbidden
+    post:
+      summary: PostCommunityDiscussionMedia
+      operationId: PostCommunityDiscussionMedia
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180
+      responses:
+        200:
+          description: OK
+        401:
+          description: Login required
+        403:
+          description: Forbidden
+        201:
+          description: Media uploaded
+      consumes:
+      - application/octet-stream
+    options:
+      summary: OptionsCommunityDiscussionMedia
+      operationId: OptionsCommunityDiscussionMedia
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180
+      responses:
+        200:
+          description: OK
+        401:
+          description: Login required
+        403:
+          description: Forbidden
+        204:
+          description: Preflight accepted
+    delete:
+      operationId: DeleteOwnDiscussionMedia
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180
+      responses:
+        '200':
+          description: Own content deleted; topic preserved
+        '400':
+          description: Invalid identifier
+        '401':
+          description: Login required
+        '403':
+          description: Content belongs to another member
+        '404':
+          description: Content not found
+        '503':
+          description: Deletion incomplete; retry allowed
+  /community/discussions/media/file:
+    get:
+      summary: GetCommunityDiscussionMediaFile
+      operationId: GetCommunityDiscussionMediaFile
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 600
+      responses:
+        200:
+          description: OK
+        401:
+          description: Login required
+        403:
+          description: Forbidden
+    options:
+      summary: OptionsCommunityDiscussionMediaFile
+      operationId: OptionsCommunityDiscussionMediaFile
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 600
+      responses:
+        200:
+          description: OK
+        401:
+          description: Login required
+        403:
+          description: Forbidden
+        204:
+          description: Preflight accepted
+  /community/google/login:
+    get:
+      operationId: getCommunityGoogleLogin
+      x-google-backend:
+        address: https://google-reviews---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        '200':
+          description: OK
+        '302':
+          description: OAuth redirect
+        '401':
+          description: Sign-in required
+  /community/google/signup:
+    get:
+      operationId: getCommunityGoogleSignup
+      x-google-backend:
+        address: https://google-reviews---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        '200':
+          description: OK
+        '302':
+          description: OAuth redirect
+        '401':
+          description: Sign-in required
+  /community/google/callback:
+    get:
+      operationId: getCommunityGoogleCallback
+      x-google-backend:
+        address: https://google-reviews---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        '200':
+          description: OK
+        '302':
+          description: OAuth redirect
+        '401':
+          description: Sign-in required
+  /community/reviews:
+    get:
+      operationId: getCommunityReviews
+      x-google-backend:
+        address: https://google-reviews---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        '200':
+          description: OK
+        '302':
+          description: OAuth redirect
+        '401':
+          description: Sign-in required
+    post:
+      operationId: postCommunityReviews
+      x-google-backend:
+        address: https://google-reviews---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        '200':
+          description: OK
+        '302':
+          description: OAuth redirect
+        '401':
+          description: Sign-in required
+    options:
+      operationId: optionsCommunityReviews
+      x-google-backend:
+        address: https://google-reviews---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        '200':
+          description: OK
+        '302':
+          description: OAuth redirect
+        '401':
+          description: Sign-in required
+  /community/reviews/me:
+    get:
+      operationId: getCommunityReviewsMe
+      x-google-backend:
+        address: https://google-reviews---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        '200':
+          description: OK
+        '302':
+          description: OAuth redirect
+        '401':
+          description: Sign-in required
+    delete:
+      operationId: deleteCommunityReviewsMe
+      x-google-backend:
+        address: https://google-reviews---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        '200':
+          description: OK
+        '302':
+          description: OAuth redirect
+        '401':
+          description: Sign-in required
+    options:
+      operationId: optionsCommunityReviewsMe
+      x-google-backend:
+        address: https://google-reviews---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        '200':
+          description: OK
+        '302':
+          description: OAuth redirect
+        '401':
+          description: Sign-in required
+  /community/reviews/moderate:
+    get:
+      operationId: getReviewModeration
+      x-google-backend:
+        address: https://google-reviews---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        '200':
+          description: Confirmation or completed moderation
+        '400':
+          description: Invalid link
+        '409':
+          description: Review changed or already handled
+    post:
+      operationId: postReviewModeration
+      x-google-backend:
+        address: https://google-reviews---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        '200':
+          description: Confirmation or completed moderation
+        '400':
+          description: Invalid link
+        '409':
+          description: Review changed or already handled
+  /community/dashboard:
+    get:
+      operationId: getCommunityDashboard
+      produces:
+      - text/html
+      x-google-backend: &id001
+        address: https://community-web---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180.0
+      responses:
+        '200':
+          description: Community page
+  /community/dashboard/discussions:
+    get:
+      operationId: getCommunityDiscussions
+      produces:
+      - text/html
+      x-google-backend: *id001
+      responses:
+        '200':
+          description: Community page
+  /community/dashboard/assets/{asset=**}:
+    get:
+      operationId: getCommunityDashboardAsset
+      parameters:
+      - name: asset
+        in: path
+        required: true
+        type: string
+      x-google-backend: *id001
+      responses:
+        '200':
+          description: Community asset
+  /community/dashboard/api/{route=**}:
+    get:
+      operationId: getCommunityFirstPartyApi
+      parameters:
+      - name: route
+        in: path
+        required: true
+        type: string
+      x-google-backend: *id001
+      responses:
+        '200':
+          description: Community response
+    post:
+      operationId: postCommunityFirstPartyApi
+      parameters:
+      - name: route
+        in: path
+        required: true
+        type: string
+      x-google-backend: *id001
+      responses:
+        '200':
+          description: Community response
+    delete:
+      operationId: deleteCommunityFirstPartyApi
+      parameters:
+      - name: route
+        in: path
+        required: true
+        type: string
+      x-google-backend: *id001
+      responses:
+        '200':
+          description: Community response
+  /community/discussions/tiktok/media/tiktokk2yTl1Hm1wlw27nd5QBHP7pz6ELW21SA.txt:
+    get:
+      operationId: getTikTokMediaVerification
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        '200':
+          description: TikTok verification signature
+      security: []
+  /community/discussions/tiktok/capabilities:
+    get:
+      operationId: communityTikTokcapabilitiesget
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180
+      responses:
+        '200':
+          description: Community member TikTok sharing
+      security: []
+  /community/discussions/tiktok/creator:
+    get:
+      operationId: communityTikTokcreatorget
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180
+      responses:
+        '200':
+          description: Community member TikTok sharing
+      security: []
+  /community/discussions/tiktok/connect:
+    get:
+      operationId: communityTikTokconnectget
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180
+      responses:
+        '200':
+          description: Community member TikTok sharing
+      security: []
+  /community/discussions/tiktok/callback:
+    get:
+      operationId: communityTikTokcallbackget
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180
+      responses:
+        '200':
+          description: Community member TikTok sharing
+      security: []
+  /community/discussions/tiktok/posts:
+    get:
+      operationId: communityTikTokpostsget
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180
+      responses:
+        '200':
+          description: Community member TikTok sharing
+      security: []
+    post:
+      operationId: communityTikTokpostspost
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180
+      responses:
+        '200':
+          description: Community member TikTok sharing
+      security: []
+  /community/discussions/tiktok/posts/status:
+    get:
+      operationId: communityTikTokposts_statusget
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180
+      responses:
+        '200':
+          description: Community member TikTok sharing
+      security: []
+  /community/discussions/tiktok/media/{token}:
+    get:
+      operationId: communityTikTokmedia_tokenget
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 600
+      responses:
+        '200':
+          description: Community member TikTok sharing
+      parameters:
+      - name: token
+        in: path
+        required: true
+        type: string
+      security: []
+  /community/discussions/media/upload/start:
+    post:
+      operationId: communityVideoUploadStart
+      security: []
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180
+      responses:
+        '200':
+          description: Resumable member video upload
+  /community/discussions/media/upload/chunk:
+    post:
+      operationId: communityVideoUploadChunk
+      security: []
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180
+      responses:
+        '200':
+          description: Resumable member video upload
+      consumes:
+      - application/octet-stream
+  /community/discussions/media/upload/status:
+    get:
+      operationId: communityVideoUploadStatus
+      security: []
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180
+      responses:
+        '200':
+          description: Resumable member video upload
+  /community/discussions/media/upload/complete:
+    post:
+      operationId: communityVideoUploadComplete
+      security: []
+      x-google-backend:
+        address: https://community-tiktok---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        deadline: 180
+      responses:
+        '200':
+          description: Resumable member video upload
+  /website/analytics/events:
+    post:
+      operationId: websiteMetricsPost
+      security: []
+      responses:
+        '204':
+          description: Accepted
+      x-google-backend: &id002
+        address: https://website-metrics---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        deadline: 30.0
+    options:
+      operationId: websiteMetricsOptions
+      security: []
+      responses:
+        '204':
+          description: Accepted
+      x-google-backend: *id002
+  /community/notifications:
+    get:
+      operationId: communityNotificationsList
+      x-google-backend: &id003
+        address: https://community-discussions---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        '200':
+          description: Member notification response
+        '401':
+          description: Login required
+        '403':
+          description: Forbidden
+    options:
+      operationId: communityNotificationsListOptions
+      x-google-backend: *id003
+      responses:
+        '204':
+          description: Preflight accepted
+  /community/notifications/read:
+    post:
+      operationId: communityNotificationsRead
+      x-google-backend: *id003
+      responses:
+        '200':
+          description: Member notification response
+        '401':
+          description: Login required
+        '403':
+          description: Forbidden
+      consumes:
+      - application/json
+    options:
+      operationId: communityNotificationsReadOptions
+      x-google-backend: *id003
+      responses:
+        '204':
+          description: Preflight accepted
+  /community/discussions/threads/content:
+    delete:
+      operationId: DeleteOwnDiscussionPost
+      x-google-backend: &id004
+        address: https://community-discussions---dreamofdreams-social-auth-p574ux6cda-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://dreamofdreams-social-auth-97975815838.us-central1.run.app
+      responses:
+        '200':
+          description: Own content deleted; topic preserved
+        '400':
+          description: Invalid identifier
+        '401':
+          description: Login required
+        '403':
+          description: Content belongs to another member
+        '404':
+          description: Content not found
+        '503':
+          description: Deletion incomplete; retry allowed
+    options:
+      operationId: DeleteOwnDiscussionPostPreflight
+      x-google-backend: *id004
+      responses:
+        '204':
+          description: Preflight accepted
+definitions:
+  CommunityEmailLoginRequest:
+    type: object
+    required:
+    - email
+    - password
+    additionalProperties: false
+    properties:
+      email:
+        type: string
+        format: email
+        minLength: 3
+        maxLength: 254
+      password:
+        type: string
+        format: password
+        minLength: 8
+        maxLength: 128
+  CommunityEmailSignupRequest:
+    type: object
+    required:
+    - email
+    - password
+    - displayName
+    additionalProperties: false
+    properties:
+      email:
+        type: string
+        format: email
+        minLength: 3
+        maxLength: 254
+      password:
+        type: string
+        format: password
+        minLength: 8
+        maxLength: 128
+      displayName:
+        type: string
+        minLength: 1
+        maxLength: 100
+  CommunityAuthenticationSuccess:
+    type: object
+    required:
+    - authenticated
+    additionalProperties: false
+    properties:
+      authenticated:
+        type: boolean
+        enum:
+        - true
+  CommunityAuthenticationFailure:
+    type: object
+    required:
+    - authenticated
+    additionalProperties: false
+    properties:
+      authenticated:
+        type: boolean
+        enum:
+        - false

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Dream of Dreams Discussion Board: connect with readers, discuss the world of Hysco, and share photos and short videos.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://dod-social-auth-gateway-190c9rby.uc.gateway.dev; img-src 'self' https: data:; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://dod-social-auth-gateway-190c9rby.uc.gateway.dev; frame-ancestors 'none'; upgrade-insecure-requests">
+    <title>Dream of Dreams Discussion Board</title>
+    <link rel="icon" type="image/png" href="https://dreamofdreams.com/dream_of_dreams_logo.png">
+    <link rel="apple-touch-icon" href="https://dreamofdreams.com/dream_of_dreams_logo.png">
+    <link rel="stylesheet" href="/community/dashboard/assets/community/community.css?v=20261011-dashboard">
+    <link rel="stylesheet" href="/community/dashboard/assets/book-reviews.css">
+    <link rel="stylesheet" href="/community/dashboard/assets/community/dashboard.css?v=20261226-activity">
+    <link rel="stylesheet" href="/community/dashboard/assets/community/community-email-auth.css?v=20261011-clear">
+    <link rel="stylesheet" href="/community/dashboard/assets/community/activity.css?v=20261226-signout">
+    <script src="/community/dashboard/assets/community/activity.js?v=20261226-signout" defer></script>
+    <script src="/community/dashboard/assets/community/auth-choice.js?v=20261011-choice-only-2" defer></script>
+    <script src="/community/dashboard/assets/community/community.js?v=20261226-activity" defer></script>
+    <script src="/community/dashboard/assets/book-reviews.js" defer></script>
+    <script src="/community/dashboard/assets/community/community-email-auth.js" defer></script>
+<script defer src="/community/dashboard/assets/website-analytics.js?v=20261012"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <a class="brand" href="https://dreamofdreams.com/index.html" aria-label="Dream of Dreams Discussion Board home">
+            <img src="https://dreamofdreams.com/dream_of_dreams_logo.png" alt="" width="64" height="64">
+            <span>Dream of Dreams Discussion Board</span>
+        </a>
+        <nav class="dashboard-header-nav" aria-label="Community navigation"><a href="#community-home" data-community-page="home" data-member-only hidden>Community home</a><a href="/community/dashboard/discussions" data-member-only hidden>Discussions</a><a href="#reader-reviews" data-community-page="reviews" data-member-only hidden>Book reviews</a><a class="home-link" href="https://dreamofdreams.com/index.html">Return home</a></nav>
+    </header>
+
+    <main id="main-content">
+        <section class="hero" aria-labelledby="community-title">
+            <p class="eyebrow">Readers &amp; Creators</p>
+            <h1 id="community-title">Dream of Dreams Discussion Board</h1>
+            <p class="hero-copy">Connect with fellow readers, discuss the world of Hysco, and share your photos and short videos in our community reading room.</p>
+        </section>
+
+        <div id="auth-status" class="status" role="status" aria-live="polite">Checking your community session...</div>
+
+        <section id="loading-view" class="panel auth-panel" aria-labelledby="loading-title">
+            <div class="spinner" aria-hidden="true"></div>
+            <h2 id="loading-title">Opening the community</h2>
+            <p>Please wait while we check your session.</p>
+        </section>
+
+        <section id="signed-out-view" class="auth-options" aria-labelledby="signed-out-title" hidden>
+            <div class="section-heading auth-heading">
+                <p class="eyebrow">Choose how to continue</p>
+                <h2 id="signed-out-title">Our Community Starts Here</h2>
+                <p>New here? Sign up. Already a member? Log in.</p>
+                <div class="auth-mode-buttons" role="group" aria-label="Choose sign up or log in">
+                    <button id="choose-signup" class="secondary-button" type="button" aria-pressed="false" aria-controls="signup-panel">Sign up</button>
+                    <button id="choose-login" class="secondary-button" type="button" aria-pressed="false" aria-controls="login-panel">Log in</button>
+                </div>
+            </div>
+
+            <div class="auth-grid">
+                <section class="panel auth-panel email-auth-panel" id="signup-panel" aria-labelledby="email-signup-title" hidden>
+                    <h3 id="email-signup-title">Sign up with email</h3>
+                    <p>Join with your email address and a secure password.</p>
+                    <form id="email-signup-form" class="email-auth-form">
+                        <label for="signup-display-name">Display name</label>
+                        <input id="signup-display-name" name="displayName" type="text" autocomplete="name" minlength="1" maxlength="100" required>
+                        <label for="signup-email">Email address</label>
+                        <input id="signup-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                        <label for="signup-password">Password</label>
+                        <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" aria-describedby="signup-password-help" required>
+                        <label for="signup-password-confirm">Verify password</label>
+                        <input id="signup-password-confirm" name="password-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" aria-describedby="signup-password-help" required>
+                        <p id="signup-password-help" class="field-help">Use 8–128 characters. Both passwords must match.</p>
+                        <button id="email-signup-button" class="primary-button" type="submit">Sign up</button>
+                        <p id="email-signup-message" class="form-message" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+
+                <section class="panel auth-panel email-auth-panel" id="login-panel" aria-labelledby="email-login-title" hidden>
+                    <h3 id="email-login-title">Log in with email</h3>
+                    <p>Welcome back. Enter your email address and password.</p>
+                    <form id="email-login-form" class="email-auth-form">
+                        <label for="login-email">Email address</label>
+                        <input id="login-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                        <label for="login-password">Password</label>
+                        <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+                        <button id="email-login-button" class="primary-button" type="submit">Log in</button>
+                        <p id="email-login-message" class="form-message" role="status" aria-live="polite"></p>
+                    </form>
+                    <p class="password-reset-link"><a href="https://dreamofdreams.com/community/forgot-password/">Forgot your password?</a></p>
+                </section>
+            </div>
+
+            <section class="panel auth-panel social-auth-panel" id="social-auth-options" aria-labelledby="social-options-title" hidden>
+                <h3 id="social-options-title">Or log in with</h3>
+                <div class="auth-actions">
+                    <a class="secondary-button" href="https://dod-social-auth-gateway-190c9rby.uc.gateway.dev/community/google/login">Continue with Google</a>
+                    <a id="tiktok-signup" class="secondary-button" href="https://dod-social-auth-gateway-190c9rby.uc.gateway.dev/community/tiktok/signup" hidden>Sign up with TikTok</a>
+                    <a id="tiktok-login" class="secondary-button" href="https://dod-social-auth-gateway-190c9rby.uc.gateway.dev/community/tiktok/login">Log in with TikTok</a>
+                </div>
+                <p class="privacy-note">Google sign-in also lets you write book reviews.</p>
+            </section>
+
+            <p class="legal-links auth-legal-links">
+                By continuing, you acknowledge our
+                <a href="https://dreamofdreams.com/privacy-policy.html">Privacy Policy</a>
+                and
+                <a href="https://dreamofdreams.com/terms-of-service.html">Terms of Service</a>.
+            </p>
+        </section>
+
+        <section id="error-view" class="panel auth-panel" aria-labelledby="error-title" hidden>
+            <h2 id="error-title">We could not open the community</h2>
+            <p id="error-message">The community service is temporarily unavailable. Please try again.</p>
+            <button id="retry-button" class="secondary-button" type="button">Try again</button>
+        </section>
+
+        <section id="member-view" aria-labelledby="welcome-title" hidden>
+            <nav class="dashboard-actions" aria-label="Member shortcuts"><a class="secondary-button" href="#community-home" data-community-page="home">Community home</a><a class="primary-button" href="/community/dashboard/discussions">Discussions</a><a class="secondary-button" href="#reader-reviews" data-community-page="reviews">Book reviews</a></nav>
+            <div class="panel member-card">
+                <img id="member-avatar" class="avatar" src="https://dreamofdreams.com/dream_of_dreams_logo.png" alt="" width="112" height="112">
+                <div>
+                    <p class="eyebrow">Community member</p>
+                    <h2 id="welcome-title">Welcome, <span id="member-name">Dreamer</span></h2>
+                    <p>Your gateway to reader updates, creator resources, and the world of Hysco.</p><p id="member-provider" class="member-provider"></p>
+                </div>
+                <button id="logout-button" hidden class="secondary-button" type="button">Log out</button>
+            </div>
+
+            <section id="community-home" class="resources" aria-labelledby="resources-title">
+                <div class="section-heading">
+                    <p class="eyebrow">Explore</p>
+                    <h2 id="resources-title">Where would you like to go?</h2>
+                </div>
+
+                <div class="resource-grid">
+                    <article class="resource-card">
+                        <h3>Enter the reading room</h3>
+                        <p>Start a discussion, reply to fellow readers, and share photos or short videos.</p>
+                        <a href="/community/dashboard/discussions">Open discussions</a>
+                    </article>
+                    <article class="resource-card">
+                        <h3>Read the opening chapter</h3>
+                        <p>Begin the journey with a downloadable sample from <cite>Dream of Dreams</cite>.</p>
+                        <a href="https://dreamofdreams.com/dream-of-dreams-chapter-1-sample.pdf">Open chapter one</a>
+                    </article>
+
+                    <article class="resource-card">
+                        <h3>Discover the books</h3>
+                        <p>Explore the story, characters, and available Dream of Dreams editions.</p>
+                        <a href="https://dreamofdreams.com/index.html#purchase-options">Explore book editions</a>
+                    </article>
+
+                    <article class="resource-card">
+                        <h3>Reader and creator updates</h3>
+                        <p>Follow news, behind-the-scenes notes, and updates from the Dream of Dreams universe.</p>
+                        <a href="https://dreamofdreams.com/blogs.html">Read the latest posts</a>
+                    </article>
+                </div>
+            </section>
+        <section id="reader-reviews" class="panel dashboard-reviews" aria-labelledby="dashboard-reviews-title" hidden>
+            <p class="eyebrow">Reader voices</p>
+            <h2 id="dashboard-reviews-title">Book reviews</h2>
+            <p>Already reading the early access edition? Share your honest thoughts and mark any spoilers.</p>
+
+<p class="reviews-help">Reviews are posted by readers signed in with Google. Sign-in confirms an account; it does not confirm a book purchase.</p>
+<div id="book-review-list" aria-live="polite"><p>Loading reader reviews…</p></div>
+<div id="review-signin"><a class="review-google-button" href="https://dod-social-auth-gateway-190c9rby.uc.gateway.dev/community/google/login">Log in with Google to write a review</a></div>
+<form id="book-review-form" hidden>
+<h4>Your review</h4>
+<p id="review-author"></p>
+<label for="review-rating">Rating</label>
+<select id="review-rating" required><option value="">Choose a rating</option><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select>
+<label for="review-text">Your thoughts on the book</label>
+<textarea id="review-text" rows="5" minlength="10" maxlength="5000" required placeholder="Share your honest reading experience."></textarea>
+<label class="review-spoiler-option"><input id="review-spoiler" type="checkbox"> Contains spoilers</label>
+<p class="reviews-help">Reviews are checked before publication. Your Google display name, rating, review and date will be public after approval. Please keep personal information out of your review.</p>
+<button class="review-submit" type="submit">Submit</button>
+<button id="review-delete" type="button" hidden>Remove my review</button>
+</form>
+<p id="review-status" role="status" aria-live="polite"></p>
+
+        </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="copyright-year">2026</span> Dream of Dreams LLC</p>
+        <nav aria-label="Legal">
+            <a href="https://dreamofdreams.com/privacy-policy.html">Privacy Policy</a>
+            <a href="https://dreamofdreams.com/terms-of-service.html">Terms of Service</a>
+            <a href="https://dreamofdreams.com/contact.html">Contact</a>
+        </nav>
+    </footer>
+
+    <noscript>
+        <p class="noscript-message">JavaScript is required to check your community session. You can still visit the <a href="https://dreamofdreams.com/index.html">Dream of Dreams homepage</a>.</p>
+    </noscript>
+</body>
+</html>
+

@@ -1,0 +1,101 @@
+{
+  "traffic_and_runtime_preserved": true,
+  "checks": [
+    {
+      "asset": "community/discussions/discussions.js",
+      "matches_release": true
+    },
+    {
+      "asset": "community/discussions/discussions.css",
+      "matches_release": true
+    },
+    {
+      "asset": "community/discussions/large-upload.js",
+      "matches_release": true
+    },
+    {
+      "asset": "community/community.js",
+      "matches_release": true
+    },
+    {
+      "discussion_page": 200,
+      "guidance_present": true
+    },
+    {
+      "route": "/community/dashboard/api/discussions/threads/content",
+      "method": "DELETE",
+      "status": 401
+    },
+    {
+      "route": "/community/discussions/threads/content",
+      "method": "DELETE",
+      "status": 401
+    },
+    {
+      "route": "/community/dashboard/api/discussions/replies",
+      "method": "DELETE",
+      "status": 401
+    },
+    {
+      "route": "/community/discussions/replies",
+      "method": "DELETE",
+      "status": 401
+    },
+    {
+      "route": "/community/dashboard/api/discussions/media",
+      "method": "DELETE",
+      "status": 401
+    },
+    {
+      "route": "/community/discussions/media",
+      "method": "DELETE",
+      "status": 401
+    },
+    {
+      "route": "/community/dashboard/api/discussions/threads",
+      "method": "DELETE",
+      "status": 404
+    },
+    {
+      "route": "/community/dashboard/api/discussions/replies",
+      "method": "DELETE",
+      "status": 403
+    },
+    {
+      "route": "/community/dashboard/api/auth/me",
+      "method": "GET",
+      "status": 401
+    }
+  ],
+  "no_real_member_content_created_or_deleted": true,
+  "release_date": "2026-12-31",
+  "local_tests_passed": 58,
+  "owner_approved_preview": true,
+  "services": {
+    "discussions": {
+      "build_id": "063a9259-0f29-4e8e-9ccb-08970e340f6e",
+      "build_status": "SUCCESS",
+      "revision": "dreamofdreams-social-auth-delete-discussions-1231",
+      "tag": "community-discussions",
+      "image": "us-central1-docker.pkg.dev/meta-triode-498617-f8/cloud-run-source-deploy/community-discussions@sha256:2606c48565a01d02c7d4750e5c7c858a9eda9db951948d6debbcd274b124b78a"
+    },
+    "media": {
+      "build_id": "028629d5-70e3-4a0e-b0f8-eb4fc4cccb77",
+      "build_status": "SUCCESS",
+      "revision": "dreamofdreams-social-auth-delete-media-1231",
+      "tag": "community-tiktok",
+      "image": "us-central1-docker.pkg.dev/meta-triode-498617-f8/cloud-run-source-deploy/community-media@sha256:c909c313f194b012a470ecaca61f38f06ab550248c24848ec62a3cecf99266ca"
+    },
+    "web": {
+      "build_id": "b84dcb38-7977-4f96-a873-9cb2c2976262",
+      "build_status": "SUCCESS",
+      "revision": "dreamofdreams-social-auth-delete-web-1231",
+      "tag": "community-web",
+      "image": "us-central1-docker.pkg.dev/meta-triode-498617-f8/cloud-run-source-deploy/community-web@sha256:964a8d5d500f257ff9a255e425789e5333fc29301a535d78a1d16c9e74bf67bd"
+    }
+  },
+  "gateway": {
+    "apiConfig": "projects/97975815838/locations/global/apis/dod-social-auth/configs/dod-community-delete-20261231",
+    "state": "ACTIVE"
+  }
+}

@@ -1,0 +1,33 @@
+
+.dashboard-header-nav,.dashboard-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.dashboard-header-nav{justify-content:flex-end;font-size:.9rem}
+.dashboard-actions{margin-bottom:1.5rem}
+.member-provider{font-size:.85rem;color:var(--gold-light)}
+.dashboard-reviews{margin-top:3rem;padding:clamp(1.25rem,4vw,2.5rem)}
+#reader-reviews .reviews-help,#reader-reviews .review-meta{color:var(--muted)}
+#reader-reviews .review-stars,#reader-reviews details summary{color:var(--gold-light)}
+#reader-reviews .book-review-card{border-color:var(--panel-border)}
+#reader-reviews #review-delete{color:var(--ink);border-color:var(--panel-border)}
+.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:48rem){.resource-grid{grid-template-columns:1fr}.dashboard-actions a{flex:1 1 100%}.dashboard-header-nav{gap:.6rem;font-size:.8rem}.site-header{flex-wrap:wrap}}
+
+
+/* Keep access, member resources, and reviews in distinct views. */
+main { padding-block: clamp(1.5rem, 4vw, 3rem); }
+.hero { max-width: 48rem; margin-bottom: 1.75rem; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+.hero-copy { max-width: 42rem; margin-inline: auto; }
+.auth-options { max-width: 44rem; margin-inline: auto; }
+.auth-mode-buttons { display: flex; justify-content: center; gap: .75rem; flex-wrap: wrap; }
+.auth-mode-buttons button { min-width: 8rem; min-height: 3rem; }
+.dashboard-header-nav a { padding-block: .5rem; font-size: 1rem; }
+.dashboard-actions a { min-height: 2.75rem; }
+.dashboard-actions a[aria-current="page"] { border-color: var(--gold-light); background: rgba(224,186,92,.16); }
+.member-card { margin-bottom: 2rem; }
+.resources .section-heading { margin-bottom: 1.25rem; }
+.dashboard-reviews { margin-top: 1.5rem; }
+@media (max-width: 48rem) {
+    .dashboard-header-nav { justify-content: flex-start; gap: .85rem; }
+    .site-header { align-items: flex-start; }
+    .auth-mode-buttons button { flex: 1 1 8rem; }
+}

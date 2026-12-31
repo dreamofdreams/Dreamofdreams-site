@@ -1,0 +1,19 @@
+.community-account-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; }
+.community-account-actions .secondary-button { padding:.65rem .9rem; font-size:.94rem; }
+.site-header { flex-wrap:wrap; }
+.notification-badge { display:inline-grid; place-items:center; min-width:1.5rem; height:1.5rem; padding:0 .35rem; margin-left:.3rem; color:#10182d; background:var(--gold-light,#f7d985); border-radius:999px; font-size:.8rem; font-weight:800; }
+.notification-panel { padding:clamp(1rem,3vw,1.7rem); margin-bottom:1.5rem; border:1px solid var(--panel-border,rgba(224,186,92,.35)); border-radius:1rem; background:var(--panel,#111a30); }
+.notification-heading,.notification-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; }
+.notification-heading h2 { margin:0; font-size:1.6rem; }
+.notification-controls { justify-content:flex-start; margin:1rem 0; }
+.notification-controls .secondary-button,.notification-heading .secondary-button { font-size:.9rem; padding:.6rem .85rem; }
+.notification-list { list-style:none; padding:0; margin:1rem 0; display:grid; gap:.65rem; }
+.notification-item { padding:.9rem 1rem; border:1px solid rgba(255,255,255,.12); border-radius:.7rem; }
+.notification-unread { border-left:3px solid var(--gold,#e0ba5c); background:rgba(224,186,92,.06); }
+.notification-link { display:block; color:var(--ink,#f8f4e8); font-size:1rem; font-weight:600; overflow-wrap:anywhere; }
+.notification-date,.notification-unread-label { display:inline-block; margin-top:.4rem; color:var(--muted,#c9c2b2); font-size:.88rem; }
+.notification-unread-label { margin-left:1rem; color:var(--gold-light,#f7d985); }
+.notification-empty { padding:1rem 0; color:var(--muted,#c9c2b2); }
+@media(max-width:40rem) { .community-account-actions { width:100%; } .community-account-actions .notifications-button { flex:1; } }
+
+.community-account-status { flex-basis:100%; margin:0; max-width:34rem; color:var(--gold-light,#f7d985); font-size:.94rem; overflow-wrap:anywhere; }

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Dream of Dreams Discussion Board: a reading room for readers and creators.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://dod-social-auth-gateway-190c9rby.uc.gateway.dev; img-src 'self' data: https://dreamofdreams.com https://dod-social-auth-gateway-190c9rby.uc.gateway.dev; media-src 'self' https://dod-social-auth-gateway-190c9rby.uc.gateway.dev; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Discussions | Dream of Dreams Discussion Board</title>
+    <link rel="icon" type="image/png" href="https://dreamofdreams.com/dream_of_dreams_logo.png">
+    <link rel="apple-touch-icon" href="https://dreamofdreams.com/dream_of_dreams_logo.png">
+    <link rel="stylesheet" href="/community/dashboard/assets/community/community.css">
+    <link rel="stylesheet" href="/community/dashboard/assets/community/discussions/discussions.css?v=20261226-activity">
+    <link rel="stylesheet" href="/community/dashboard/assets/community/activity.css?v=20261226-signout">
+    <script src="/community/dashboard/assets/community/activity.js?v=20261226-signout" defer></script>
+    <script src="/community/dashboard/assets/community/discussions/large-upload.js?v=20261226-activity" defer></script>
+    <script src="/community/dashboard/assets/community/discussions/discussions.js?v=20261226-activity" defer></script>
+<script defer src="/community/dashboard/assets/website-analytics.js?v=20261012"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+        <a class="brand" href="https://dreamofdreams.com/index.html" aria-label="Dream of Dreams Discussion Board home">
+            <img src="https://dreamofdreams.com/dream_of_dreams_logo.png" alt="" width="64" height="64">
+            <span>Dream of Dreams Discussion Board</span>
+        </a>
+        <nav class="dashboard-header-nav" aria-label="Community navigation"><a class="home-link" href="/community/dashboard">Community home</a> &middot; <a href="/community/dashboard#reader-reviews">Book reviews</a></nav>
+    </header>
+    <main id="main-content" class="board-main">
+        <section class="panel community-guidelines" aria-labelledby="guidelines-title">
+            <h2 id="guidelines-title">Community guidelines</h2>
+            <p>Be kind and stay on topic. Mark spoilers in your topic title. Share only photos and videos you own or have permission to use.</p>
+            <p>You can delete your own posts, replies, photos and videos. Topics and other members’ contributions stay in place.</p>
+            <p class="guideline-links"><a href="https://dreamofdreams.com/terms-of-service.html">Read the community terms</a><a href="https://dreamofdreams.com/contact.html">Report a concern</a></p>
+        </section>
+        <div id="board-status" class="status" role="status" aria-live="polite">Checking your community session.</div>
+        <section id="loading-view" class="panel board-access" aria-labelledby="loading-title">
+            <div class="spinner" aria-hidden="true"></div>
+            <h1 id="loading-title">Opening the reading room</h1>
+            <p>Checking your community membership.</p>
+        </section>
+        <section id="signed-out-view" class="panel board-access" aria-labelledby="signed-out-title" hidden>
+            <p class="eyebrow">Members only</p>
+            <h1 id="signed-out-title">Join the conversation</h1>
+            <p>Log in or create a community account to enter the reading room.</p>
+            <a class="primary-button" href="/community/dashboard">Go to community login</a>
+        </section>
+        <section id="error-view" class="panel board-access" aria-labelledby="error-title" hidden>
+            <p class="eyebrow">Connection interrupted</p>
+            <h1 id="error-title">We could not open discussions</h1>
+            <p>Please try again when your connection is ready.</p>
+            <button id="retry-button" class="secondary-button" type="button">Try again</button>
+        </section>
+        <div id="member-view" hidden>
+            <section class="board-hero" aria-labelledby="board-title">
+                <div class="board-hero-copy">
+                    <p class="eyebrow">Dream of Dreams community</p>
+                    <h1 id="board-title">Find your conversation.</h1>
+                    <p>Choose a topic below to see its conversation, photos, and videos together.</p>
+                    <div class="member-greeting">Welcome, <strong id="member-name">Dreamer</strong>.</div>
+                </div>
+                <button id="start-discussion" class="primary-button" type="button" aria-expanded="false" aria-controls="new-thread">Start a topic</button>
+            </section>
+            <div class="board-layout">
+                <section class="board-content" aria-labelledby="conversations-title">
+                    <form id="new-thread" class="discussion-form" hidden>
+                        <div class="composer-heading"><h2>Start a topic</h2><button id="cancel-discussion" type="button" class="secondary-button">Cancel</button></div>
+                        <label for="thread-topic">Category</label>
+                        <select id="thread-topic" required>
+                            <option value="reading-circle">The reading circle</option>
+                            <option value="worlds-and-wonder">Worlds &amp; wonder</option>
+                            <option value="creators-corner">The creators’ corner</option>
+                        </select>
+                        <label for="thread-title">Topic title</label>
+                        <input id="thread-title" maxlength="120" required placeholder="What would you like to talk about?">
+                        <label for="thread-body">Start the conversation</label>
+                        <textarea id="thread-body" maxlength="4000" required placeholder="Share your question or idea. Mark any spoilers in the title."></textarea>
+                        <p class="composer-help">Once your topic is posted, you and other members can add photos and videos.</p>
+                        <button class="primary-button" type="submit">Post topic</button>
+                        <p id="thread-message" class="board-message" role="status" aria-live="polite"></p>
+                    </form>
+                    <div id="topic-browser">
+                        <div class="board-section-heading discussion-heading"><div><h2 id="conversations-title">Choose a topic</h2><p id="discussion-count" class="board-muted" role="status" aria-live="polite"></p></div><button id="refresh-discussions" type="button" class="secondary-button">Refresh</button></div>
+                        <nav class="topic-nav" aria-label="Filter topics by category">
+                            <button type="button" data-topic-filter="all" aria-pressed="true">All topics</button>
+                            <button type="button" data-topic-filter="reading-circle" aria-pressed="false">The reading circle</button>
+                            <button type="button" data-topic-filter="worlds-and-wonder" aria-pressed="false">Worlds &amp; wonder</button>
+                            <button type="button" data-topic-filter="creators-corner" aria-pressed="false">The creators’ corner</button>
+                        </nav>
+                        <div class="discussion-toolbar">
+                            <label class="discussion-search" for="discussion-search">Find a topic<input id="discussion-search" type="search" placeholder="Search titles, words, or people" autocomplete="off"></label>
+                            <label for="discussion-sort">Sort<select id="discussion-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+                        </div>
+                        <div id="thread-list" class="thread-list"></div>
+                    </div>
+                    <div id="selected-topic" hidden>
+                        <div class="topic-navigation"><button id="back-to-topics" class="secondary-button" type="button">All topics</button><button id="refresh-topic" class="secondary-button" type="button">Refresh topic</button></div>
+                        <div id="topic-detail"></div>
+                    </div>
+                    <p id="discussion-feedback" class="board-message" role="status" aria-live="polite"></p>
+                    <nav class="board-resources" aria-label="Reader resources"><a href="https://dreamofdreams.com/dream-of-dreams-chapter-1-sample.pdf">Read chapter one</a><a href="/community/dashboard#reader-reviews">Book reviews</a></nav>
+                </section>
+            </div>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <p>&copy; 2026 Dream of Dreams LLC</p>
+        <nav aria-label="Legal">
+            <a href="https://dreamofdreams.com/privacy-policy.html">Privacy Policy</a>
+            <a href="https://dreamofdreams.com/terms-of-service.html">Terms of Service</a>
+            <a href="https://dreamofdreams.com/contact.html">Contact</a>
+        </nav>
+    </footer>
+    <noscript><p class="noscript-message">JavaScript is required to check your membership. <a href="/community/dashboard">Return to the community</a>.</p></noscript>
+</body>
+</html>
+
